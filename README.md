@@ -8,6 +8,12 @@ Create a GitHub Release with a tag in the format of `v<major>.<minor>.<patch>` a
 
 ## Tools
 
+### dot-project maintainers
+
+With `-dot-project-output=<path>`, the tool writes a CNCF [dot-project](https://github.com/cncf/automation/tree/main/utilities/dot-project) `maintainers.yaml` instead of the peribolos config.
+It lists the Technical Steering Committee, Governance Board, `org` workgroup maintainers and every `sdk-*` workgroup's maintainers, deduplicated.
+Emeritus members aren't included, since they're removed from the `maintainers` lists.
+
 ### Peribolos config merger
 
 The merger contains our custom generation logic for the peribolos configuration.
