@@ -26,9 +26,10 @@ func writeDotProjectMaintainers(orgDir, orgName, projectID, output string) error
 	core = append(core, cfg.Teams[TSC].Members...)
 	core = append(core, cfg.Teams[GB].Members...)
 	orgGroup, err := unmarshalGroup(filepath.Join(orgDir, "org", "workgroup.yaml"))
-	if err == nil {
-		core = append(core, orgGroup.Maintainers...)
+	if err != nil {
+		return fmt.Errorf("error in org workgroup: %v", err)
 	}
+	core = append(core, orgGroup.Maintainers...)
 
 	sections := []maintainerSection{{comment: "Technical Steering Committee, Governance Board and org maintainers", members: core}}
 
@@ -46,6 +47,12 @@ func writeDotProjectMaintainers(orgDir, orgName, projectID, output string) error
 			return fmt.Errorf("error in %s: %v", path, err)
 		}
 		sections = append(sections, maintainerSection{comment: entry.Name(), members: group.Maintainers})
+	}
+
+	if !slices.ContainsFunc(sections, func(s maintainerSection) bool {
+		return slices.ContainsFunc(s.members, func(m string) bool { return m != "" })
+	}) {
+		return fmt.Errorf("no maintainers found in %s", orgDir)
 	}
 
 	return os.WriteFile(output, []byte(renderDotProjectMaintainers(orgName, projectID, sections)), 0644)
