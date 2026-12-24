@@ -35,6 +35,10 @@ type options struct {
 	config   string
 	output   string
 	homepage string
+
+	dotProjectOutput string
+	dotProjectOrg    string
+	dotProjectID     string
 }
 type Group struct {
 	Repos       []string `json:"repos,omitempty"`
@@ -49,7 +53,18 @@ func main() {
 	flag.StringVar(&o.config, "config", "config", "")
 	flag.StringVar(&o.output, "output", "config/peribolos.yaml", "")
 	flag.StringVar(&o.homepage, "homepage", "", "")
+	flag.StringVar(&o.dotProjectOutput, "dot-project-output", "", "write a dot-project maintainers.yaml to this path instead of the peribolos config")
+	flag.StringVar(&o.dotProjectOrg, "dot-project-org", "open-feature", "")
+	flag.StringVar(&o.dotProjectID, "dot-project-id", "openfeature", "")
 	flag.Parse()
+
+	if o.dotProjectOutput != "" {
+		err := writeDotProjectMaintainers(filepath.Join(o.config, o.dotProjectOrg), o.dotProjectOrg, o.dotProjectID, o.dotProjectOutput)
+		if err != nil {
+			logrus.Fatalf("Failed to write dot-project maintainers: %v", err)
+		}
+		return
+	}
 
 	cfg, err := loadOrgs(o)
 	if err != nil {
