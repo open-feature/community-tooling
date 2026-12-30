@@ -1,0 +1,11 @@
+# Separate file: pull-request.yml (pull_request_target) is not allowed to run on merge_group, but the queue still requires this check.
+name: Pull Request (merge queue)
+
+on:
+  merge_group:
+
+jobs:
+  pr-checks:
+    uses: open-feature/.github/.github/workflows/pr-checks.yml@ce08d12fe76df42671d9fe1c4ef973c6f9ca71ec # main
+    permissions:
+      pull-requests: write

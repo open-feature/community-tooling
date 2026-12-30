@@ -7,7 +7,6 @@ on:
       - edited
       - synchronize
       - reopened
-  merge_group:
 
 jobs:
   pr-checks:
@@ -16,7 +15,6 @@ jobs:
       pull-requests: write
 
   component-owners:
-    if: github.event_name != 'merge_group'
     uses: open-feature/.github/.github/workflows/component-owners.yml@main
     permissions:
       contents: read
