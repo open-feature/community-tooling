@@ -116,6 +116,11 @@
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["uses-with"],
       "enabled": false
+    },
+    {
+      "description": "Use `ci` for github action workflow updates.",
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci"
     }
   ]
 }
